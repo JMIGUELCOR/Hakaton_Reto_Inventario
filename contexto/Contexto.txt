@@ -1,0 +1,40 @@
+Captura inteligente en la toma de inventarios
+El problema
+Cada fin de mes, en las bodegas de los hoteles y parques de Colsubsidio, el equipo de costos hace la toma física de inventario: bodega por bodega, cuenta producto por producto y va anotando lo encontrado en papel, una referencia a la vez. Ese papel viaja a otra persona, que lo digita en el sistema, y otra más lo revisa.
+
+El sistema interno ya sabe qué productos hay en cada bodega, sus unidades y cómo cuadran los costos. La parte más robusta del proceso ya está resuelta.
+
+El problema vive en el paso manual: cuando una persona captura lo que contó y otra tiene que transcribirlo. Ahí es donde alguien cuenta "9 cajas" y termina registrado como "90". Donde una caligrafía difícil se lee mal, donde una unidad se confunde con otra (gramos vs. kilos). Y donde después el inventario físico no cuadra con el del sistema.
+
+Tu misión: quitarle fricción y error a la toma física de inventario, para que lo que se cuenta entre limpio al sistema desde la primera vez.
+
+Cómo se ve un buen resultado
+No te decimos qué construir. Te decimos qué tendría que lograr una buena solución:
+
+Reemplaza (o complementa) el "papel + digitar" con algo más natural: voz, conversación, o cualquier forma de captura que sea más rápida y menos propensa a error al contar.
+Reconoce productos, cantidades y unidades sin ambigüedades. Si alguien dice "cinco kilos de harina", no lo confunde con cinco gramos.
+Detecta anomalías antes de guardar. Si el patrón de esa bodega sugiere que normalmente hay 9 cajas y hoy alguien reporta 90, pregunta antes de dejarlo pasar.
+Se apoya en el catálogo de productos que Colsubsidio ya tiene para validar cada conteo en tiempo real.
+(Suma puntos) Genera reportes útiles: qué se contó vs. qué decía el sistema, dónde hay diferencias, dónde se repiten los descuadres.
+No importa si es un agente en WhatsApp, una app móvil, un widget web o algo que no se nos ocurrió. Eso es lo que queremos ver: tu forma de resolverlo.
+
+El dominio: lo que necesitas entender para resolverlo bien
+Esto no es instrucción de qué construir, es el contexto del problema.
+
+El error nace en el paso manual, no en el sistema
+Los ERPs de inventario que usa Colsubsidio son sólidos y ya conocen los productos, las bodegas y los costos. La oportunidad está en el frente: en el momento en que una persona tiene que capturar lo que contó.
+
+La toma física se repite bodega por bodega
+El inventario no se cuenta en un solo lugar. En los hoteles y parques hay varias bodegas, y en cada una se cuenta referencia por referencia. Todas comparten la misma dinámica: alguien captura lo que contó y después alguien más lo digita. Una buena solución hace ese conteo más rápido y confiable en cualquier bodega.
+
+El catálogo e histórico de inventario son un activo
+Colsubsidio ya conoce sus productos, sus unidades y tiene histórico de existencias por bodega en el sistema. Usar eso para validar en tiempo real ("¿estás segura de que son 90 cajas y no 9?") es donde una capa de IA aporta mayor valor.
+
+El endpoint es información limpia lista para el ERP
+La solución no busca reemplazar el ERP; busca alimentarlo mejor. Al final del flujo, lo que importa es que los datos que queden registrados sean correctos y confiables.
+
+Qué NO toca este reto
+Reemplazar el sistema actual de inventario.
+Integración real con el ERP actual.
+Compras a proveedores externos o pasarelas de pago.
+Pedidos de cocina, recetas o menús.
