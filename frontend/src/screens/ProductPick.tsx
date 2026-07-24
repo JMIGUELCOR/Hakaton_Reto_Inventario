@@ -109,7 +109,11 @@ export function ProductPick() {
       >
         📷 Escanear código de barras
       </BigButton>
-      {scanMessage && <p className="muted">{scanMessage}</p>}
+      {scanMessage && (
+        <p className="muted" aria-live="polite">
+          {scanMessage}
+        </p>
+      )}
 
       {error ? (
         <ErrorBanner message={error} onRetry={cargarInicial} />

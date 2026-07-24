@@ -83,9 +83,6 @@ function main() {
       (bodega_id, nr_articulo, nombre, nombre_original, codigo_barras, identidad, frecuencia, unidad_base)
     VALUES (@bodegaId, @nrArticulo, @nombre, @nombreOriginal, @codigoBarras, @identidad, 0, @unidadBase)
   `);
-  const selectProductoId = db.prepare(
-    "SELECT id FROM producto WHERE bodega_id = ? AND identidad = ?",
-  );
   const insertUnidad = db.prepare(`
     INSERT OR IGNORE INTO unidad_por_producto (producto_id, unidad, factor_a_base)
     VALUES (@productoId, @unidad, @factorABase)
@@ -194,7 +191,12 @@ function main() {
     }
   });
 
-  seedTransaction();
+  db.pragma("synchronous = OFF");
+  try {
+    seedTransaction();
+  } finally {
+    db.pragma("synchronous = NORMAL");
+  }
 
   console.log(`✅ Seed completo: ${totalProductos} productos, ${totalOmitidos} filas omitidas.`);
   console.log(`   Operarios de demo (PIN): ${OPERARIOS_DEMO.map((o) => `${o.nombre}=${o.pin}`).join(", ")}`);

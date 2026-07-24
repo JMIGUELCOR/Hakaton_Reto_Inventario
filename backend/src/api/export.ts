@@ -48,7 +48,7 @@ exportRouter.get("/bodegas/:id/export", (req, res) => {
        JOIN bodega b ON b.id = r.bodega_id
        JOIN operario o ON o.id = r.operario_id
        WHERE r.bodega_id = ?
-       ORDER BY r.creado_en`,
+       ORDER BY r.creado_en, r.id`,
     )
     .all(bodegaId) as ExportRow[];
 

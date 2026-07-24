@@ -14,6 +14,7 @@ interface BarcodeScannerProps {
  */
 export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const modalBoxRef = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -36,17 +37,52 @@ export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
         setError("No se pudo acceder a la cámara. Puedes seguir buscando el producto en la lista.");
       });
 
+    const buttons = modalBoxRef.current?.querySelectorAll<HTMLButtonElement>("button");
+    if (buttons && buttons.length > 0) {
+      buttons[0].focus();
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      } else if (e.key === "Tab") {
+        const focusables = modalBoxRef.current?.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        );
+        if (!focusables || focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
     return () => {
       cancelled = true;
       controls?.stop();
+      document.removeEventListener("keydown", handleKeyDown);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-box">
-        <p className="modal-title">Escanea el código de barras</p>
+    <div className="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="barcode-title">
+      <div ref={modalBoxRef} className="modal-box">
+        <h2 id="barcode-title" className="modal-title">
+          Escanea el código de barras
+        </h2>
         {error ? (
           <p className="muted">{error}</p>
         ) : (

@@ -23,11 +23,11 @@ CREATE TABLE IF NOT EXISTS producto (
 );
 
 -- Cubre el WHERE y el ORDER BY de la lista paginada de productos
--- (bodega_id = ? ORDER BY frecuencia DESC, nombre ASC). Sin las columnas de
+-- (bodega_id = ? ORDER BY frecuencia DESC, nombre ASC, id ASC). Sin las columnas de
 -- orden en el índice, SQLite resuelve el ORDER BY con un B-tree temporal en
 -- cada página; con ellas lee directamente en orden.
 CREATE INDEX IF NOT EXISTS idx_producto_bodega_orden
-  ON producto(bodega_id, frecuencia DESC, nombre ASC);
+  ON producto(bodega_id, frecuencia DESC, nombre ASC, id ASC);
 
 -- El escaneo por código de barras siempre acota a una bodega; el índice
 -- parcial excluye además los cientos de productos sin código (NULL), que
@@ -94,7 +94,12 @@ CREATE UNIQUE INDEX IF NOT EXISTS uidx_registro_sesion_producto
   ON registro_conteo(sesion_id, producto_id);
 
 -- Cubre el WHERE y el ORDER BY del export para el ERP
--- (bodega_id = ? ORDER BY creado_en). Sin él, el export recorre toda la tabla
+-- (bodega_id = ? ORDER BY creado_en, id). Sin él, el export recorre toda la tabla
 -- de registros y ordena en un B-tree temporal.
 CREATE INDEX IF NOT EXISTS idx_registro_bodega_creado
-  ON registro_conteo(bodega_id, creado_en);
+  ON registro_conteo(bodega_id, creado_en, id);
+
+-- Cubre el estado de sesión activa en Socket.IO
+CREATE INDEX IF NOT EXISTS idx_registro_sesion_creado
+  ON registro_conteo(sesion_id, creado_en);
+

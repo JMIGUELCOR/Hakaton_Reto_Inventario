@@ -67,7 +67,7 @@ export function VoiceCapture({ onTranscript }: VoiceCaptureProps) {
   }
 
   return (
-    <div style={{ textAlign: "center" }}>
+    <div style={{ textAlign: "center" }} aria-live="polite">
       <button
         type="button"
         className="big-button secondary"
@@ -76,7 +76,11 @@ export function VoiceCapture({ onTranscript }: VoiceCaptureProps) {
       >
         {escuchando ? "🎙️ Escuchando… di la cantidad" : "🎤 Decir la cantidad en voz alta"}
       </button>
-      {ultimoTexto && <p className="muted">Escuché: "{ultimoTexto}"</p>}
+      {ultimoTexto && (
+        <p className="muted" aria-live="polite">
+          Escuché: "{ultimoTexto}"
+        </p>
+      )}
     </div>
   );
 }

@@ -178,9 +178,19 @@ export function ConfirmStep() {
     <div className="screen">
       <h1 className="screen-title">Confirmar registro</h1>
 
-      <div className="summary-box">{validado?.resumen}</div>
-      {anomaliaResuelta && <p className="muted">⚠️ Confirmaste una cantidad fuera de lo habitual.</p>}
-      {vozResuelta && <p className="muted">🎤 Se corrigió una discrepancia entre voz y tablet.</p>}
+      <div className="summary-box" aria-live="polite">
+        {validado?.resumen}
+      </div>
+      {anomaliaResuelta && (
+        <p className="muted" aria-live="polite">
+          ⚠️ Confirmaste una cantidad fuera de lo habitual.
+        </p>
+      )}
+      {vozResuelta && (
+        <p className="muted" aria-live="polite">
+          🎤 Se corrigió una discrepancia entre voz y tablet.
+        </p>
+      )}
 
       {!correcting ? (
         <div className="button-row">
