@@ -11,6 +11,8 @@ build/
 # Base de datos generada (se siembra desde el Excel con `npm run seed`)
 data/*.db
 data/*.db-journal
+data/*.db-wal
+data/*.db-shm
 
 # Entorno / secretos
 .env

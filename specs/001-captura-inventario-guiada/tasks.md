@@ -28,12 +28,12 @@ React+Vite. Ver [plan.md](./plan.md).
 
 **Propósito**: inicializar el monorepo y las herramientas.
 
-- [ ] T001 Crear la estructura del monorepo (`backend/`, `frontend/`, `data/`) según plan.md
-- [ ] T002 Inicializar backend: `backend/package.json` con TypeScript, Express, Socket.IO, better-sqlite3, xlsx, vitest, tsx; `backend/tsconfig.json`
-- [ ] T003 [P] Inicializar frontend: `frontend/` con React 18 + Vite + TypeScript (`frontend/package.json`, `frontend/vite.config.ts`, `frontend/tsconfig.json`)
-- [ ] T004 [P] Configurar ESLint + Prettier en `backend/` y `frontend/` (`.eslintrc`, `.prettierrc`)
-- [ ] T005 [P] Añadir `.env.example` y carga de config en `backend/src/config.ts` (PORT, ANOMALY_THRESHOLD=0.5, MIN_MUESTRAS, JWT_SECRET)
-- [ ] T006 [P] Copiar/referenciar `contexto/BODEGAS Y STOCK.xlsx` como fuente de seed en `data/` y documentar en `backend/package.json` el script `seed`
+- [x] T001 Crear la estructura del monorepo (`backend/`, `frontend/`, `data/`) según plan.md
+- [x] T002 Inicializar backend: `backend/package.json` con TypeScript, Express, Socket.IO, better-sqlite3, xlsx, vitest, tsx; `backend/tsconfig.json`
+- [x] T003 [P] Inicializar frontend: `frontend/` con React 18 + Vite + TypeScript (`frontend/package.json`, `frontend/vite.config.ts`, `frontend/tsconfig.json`)
+- [x] T004 [P] Configurar ESLint + Prettier en `backend/` y `frontend/` (`.eslintrc`, `.prettierrc`)
+- [x] T005 [P] Añadir `.env.example` y carga de config en `backend/src/config.ts` (PORT, ANOMALY_THRESHOLD=0.5, MIN_MUESTRAS, JWT_SECRET)
+- [x] T006 [P] Copiar/referenciar `contexto/BODEGAS Y STOCK.xlsx` como fuente de seed en `data/` y documentar en `backend/package.json` el script `seed`
 
 **Checkpoint**: proyectos backend y frontend arrancan vacíos.
 
@@ -45,17 +45,17 @@ React+Vite. Ver [plan.md](./plan.md).
 
 **⚠️ CRÍTICO**: completar antes de cualquier historia de usuario.
 
-- [ ] T007 Crear `backend/src/db/schema.sql` con todas las tablas de data-model.md (bodega, producto, unidad_por_producto, historico_existencias, operario, sesion_conteo, registro_conteo)
-- [ ] T008 Crear conexión SQLite en `backend/src/db/index.ts` (better-sqlite3) que aplica `schema.sql`
-- [ ] T009 [P] Utilidad de normalización de nombre en `backend/src/domain/normalize.ts` (trim, colapsar espacios, quitar `\xa0`/invisibles, mayúsculas) — base de la identidad de producto
-- [ ] T010 Script de seed `backend/src/db/seed.ts`: leer `BODEGAS Y STOCK.xlsx` (SheetJS), poblar bodega, producto (con `identidad` = Nr.Artículo | nombre normalizado, `unidad_base`), unidad_por_producto (derivar unidades permitidas), historico_existencias (rango habitual desde `SD`, `origen='seed-xlsx'`, muestras suficientes)
-- [ ] T011 [P] Sembrar 3–5 operarios de ejemplo con PIN conocido en `backend/src/db/seed.ts` (tabla operario, `pin_hash`)
-- [ ] T012 Bootstrap del servidor Express en `backend/src/server.ts` + middleware de errores con formato `{ error: { code, message } }`
-- [ ] T013 Middleware de auth (verificar token de sesión) en `backend/src/api/_auth-middleware.ts` (protege endpoints salvo login)
-- [ ] T014 Bootstrap de Socket.IO en `backend/src/realtime/session.ts` con verificación de token en el handshake (rooms `session:{bodegaId}` — solo el scaffold; los eventos van en US4)
-- [ ] T015 [P] Shell del frontend en `frontend/src/App.tsx` + router de pantallas (una pantalla = una decisión) + `frontend/src/state/session.ts` (estado de sesión de conteo)
-- [ ] T016 [P] Cliente REST en `frontend/src/api/client.ts` y cliente Socket.IO en `frontend/src/state/socket.ts`
-- [ ] T017 [P] Componentes base táctiles en `frontend/src/components/`: `Card.tsx`, `BigButton.tsx`, `NumericKeypad.tsx`, `AlertModal.tsx` (estilo Kahoot, targets grandes, landscape)
+- [x] T007 Crear `backend/src/db/schema.sql` con todas las tablas de data-model.md (bodega, producto, unidad_por_producto, historico_existencias, operario, sesion_conteo, registro_conteo)
+- [x] T008 Crear conexión SQLite en `backend/src/db/index.ts` (better-sqlite3) que aplica `schema.sql`
+- [x] T009 [P] Utilidad de normalización de nombre en `backend/src/domain/normalize.ts` (trim, colapsar espacios, quitar `\xa0`/invisibles, mayúsculas) — base de la identidad de producto
+- [x] T010 Script de seed `backend/src/db/seed.ts`: leer `BODEGAS Y STOCK.xlsx` (SheetJS), poblar bodega, producto (con `identidad` = Nr.Artículo | nombre normalizado, `unidad_base`), unidad_por_producto (derivar unidades permitidas), historico_existencias (rango habitual desde `SD`, `origen='seed-xlsx'`, muestras suficientes)
+- [x] T011 [P] Sembrar 3–5 operarios de ejemplo con PIN conocido en `backend/src/db/seed.ts` (tabla operario, `pin_hash`)
+- [x] T012 Bootstrap del servidor Express en `backend/src/server.ts` + middleware de errores con formato `{ error: { code, message } }`
+- [x] T013 Middleware de auth (verificar token de sesión) en `backend/src/api/_auth-middleware.ts` (protege endpoints salvo login)
+- [x] T014 Bootstrap de Socket.IO en `backend/src/realtime/session.ts` con verificación de token en el handshake (rooms `session:{bodegaId}` — solo el scaffold; los eventos van en US4)
+- [x] T015 [P] Shell del frontend en `frontend/src/App.tsx` + router de pantallas (una pantalla = una decisión) + `frontend/src/state/session.ts` (estado de sesión de conteo)
+- [x] T016 [P] Cliente REST en `frontend/src/api/client.ts` y cliente Socket.IO en `frontend/src/state/socket.ts`
+- [x] T017 [P] Componentes base táctiles en `frontend/src/components/`: `Card.tsx`, `BigButton.tsx`, `NumericKeypad.tsx`, `AlertModal.tsx` (estilo Kahoot, targets grandes, landscape)
 
 **Checkpoint**: base lista — las historias pueden empezar.
 
@@ -71,32 +71,32 @@ verificar que el registro queda guardado con los 4 datos correctos (V1 del quick
 
 ### Dominio y tests (US1)
 
-- [ ] T018 [P] [US1] `backend/src/domain/catalog.ts`: validar que un producto existe en la bodega por `identidad` (función de IA #1) + resolución por código de barras
-- [ ] T019 [P] [US1] Test Vitest de catálogo en `backend/tests/domain/catalog.test.ts` (existe / no existe / por nombre normalizado sin ID)
-- [ ] T020 [P] [US1] `backend/src/domain/summary.ts`: resumen en lenguaje natural por plantilla ("Vas a registrar {cantidad} {unidad} de {producto}") con pluralización simple
-- [ ] T021 [P] [US1] `backend/src/domain/convert.ts`: `cantidad_base = cantidad × factor_a_base` (para persistir y sumar)
+- [x] T018 [P] [US1] `backend/src/domain/catalog.ts`: validar que un producto existe en la bodega por `identidad` (función de IA #1) + resolución por código de barras
+- [x] T019 [P] [US1] Test Vitest de catálogo en `backend/tests/domain/catalog.test.ts` (existe / no existe / por nombre normalizado sin ID)
+- [x] T020 [P] [US1] `backend/src/domain/summary.ts`: resumen en lenguaje natural por plantilla ("Vas a registrar {cantidad} {unidad} de {producto}") con pluralización simple
+- [x] T021 [P] [US1] `backend/src/domain/convert.ts`: `cantidad_base = cantidad × factor_a_base` (para persistir y sumar)
 
 ### Backend (US1)
 
-- [ ] T022 [US1] `backend/src/api/auth.ts`: `POST /api/auth/login` (PIN → operario + token); mensaje genérico si el PIN no coincide (FR-019)
-- [ ] T023 [P] [US1] `backend/src/api/warehouses.ts`: `GET /api/bodegas` (tarjetas del paso 1)
-- [ ] T024 [US1] `backend/src/api/warehouses.ts`: `GET /api/bodegas/{id}/productos` priorizado por `frecuencia` con paginación por cursor (FR-002/FR-004)
-- [ ] T025 [US1] `backend/src/api/warehouses.ts`: `GET /api/bodegas/{id}/productos/por-codigo/{codigo}` (FR-004a; 404 → navegación visual)
-- [ ] T026 [P] [US1] `backend/src/api/warehouses.ts`: `GET /api/productos/{id}/unidades` (unidades permitidas del producto)
-- [ ] T027 [US1] `backend/src/api/counts.ts`: `POST /api/sesiones/{bodegaId}/validar` (crea/halla sesión activa, devuelve `resumen` de summary.ts; alertas base vacías — se enriquecen en US2–US5)
-- [ ] T028 [US1] `backend/src/api/counts.ts`: `POST /api/sesiones/{bodegaId}/confirmar` (persiste registro_conteo con operario_id, cantidad_base; solo tras "Sí" — FR-013)
-- [ ] T029 [P] [US1] `backend/src/api/export.ts`: `GET /api/bodegas/{id}/export?formato=csv|json` (formato Oracle: Nr.Articulo, cantidad, unidad + metadatos — FR-015)
+- [x] T022 [US1] `backend/src/api/auth.ts`: `POST /api/auth/login` (PIN → operario + token); mensaje genérico si el PIN no coincide (FR-019)
+- [x] T023 [P] [US1] `backend/src/api/warehouses.ts`: `GET /api/bodegas` (tarjetas del paso 1)
+- [x] T024 [US1] `backend/src/api/warehouses.ts`: `GET /api/bodegas/{id}/productos` priorizado por `frecuencia` con paginación por cursor (FR-002/FR-004)
+- [x] T025 [US1] `backend/src/api/warehouses.ts`: `GET /api/bodegas/{id}/productos/por-codigo/{codigo}` (FR-004a; 404 → navegación visual)
+- [x] T026 [P] [US1] `backend/src/api/warehouses.ts`: `GET /api/productos/{id}/unidades` (unidades permitidas del producto)
+- [x] T027 [US1] `backend/src/api/counts.ts`: `POST /api/sesiones/{bodegaId}/validar` (crea/halla sesión activa, devuelve `resumen` de summary.ts; alertas base vacías — se enriquecen en US2–US5)
+- [x] T028 [US1] `backend/src/api/counts.ts`: `POST /api/sesiones/{bodegaId}/confirmar` (persiste registro_conteo con operario_id, cantidad_base; solo tras "Sí" — FR-013)
+- [x] T029 [P] [US1] `backend/src/api/export.ts`: `GET /api/bodegas/{id}/export?formato=csv|json` (formato Oracle: Nr.Articulo, cantidad, unidad + metadatos — FR-015)
 
 ### Frontend (US1)
 
-- [ ] T030 [P] [US1] `frontend/src/screens/PinLogin.tsx` (teclado numérico, login por PIN, alerta en PIN inválido)
-- [ ] T031 [P] [US1] `frontend/src/screens/WarehousePick.tsx` (tarjetas de bodega)
-- [ ] T032 [US1] `frontend/src/components/BarcodeScanner.tsx` (@zxing/browser + fallback) usado por ProductPick
-- [ ] T033 [US1] `frontend/src/screens/ProductPick.tsx` (lista priorizada + escaneo + exploración por tarjetas)
-- [ ] T034 [P] [US1] `frontend/src/screens/QuantityStep.tsx` (+/- y NumericKeypad, acepta decimales)
-- [ ] T035 [P] [US1] `frontend/src/screens/UnitStep.tsx` (íconos de unidad; en US1 muestra las devueltas por `/unidades`)
-- [ ] T036 [US1] `frontend/src/screens/ConfirmStep.tsx` (resumen NL + botones grandes Sí/No; "No" permite corregir sin reiniciar — FR-009)
-- [ ] T037 [US1] Cablear el flujo completo en `frontend/src/state/session.ts` + router (tras "Sí" vuelve a ProductPick para seguir contando — FR-014)
+- [x] T030 [P] [US1] `frontend/src/screens/PinLogin.tsx` (teclado numérico, login por PIN, alerta en PIN inválido)
+- [x] T031 [P] [US1] `frontend/src/screens/WarehousePick.tsx` (tarjetas de bodega)
+- [x] T032 [US1] `frontend/src/components/BarcodeScanner.tsx` (@zxing/browser + fallback) usado por ProductPick
+- [x] T033 [US1] `frontend/src/screens/ProductPick.tsx` (lista priorizada + escaneo + exploración por tarjetas)
+- [x] T034 [P] [US1] `frontend/src/screens/QuantityStep.tsx` (+/- y NumericKeypad, acepta decimales)
+- [x] T035 [P] [US1] `frontend/src/screens/UnitStep.tsx` (íconos de unidad; en US1 muestra las devueltas por `/unidades`)
+- [x] T036 [US1] `frontend/src/screens/ConfirmStep.tsx` (resumen NL + botones grandes Sí/No; "No" permite corregir sin reiniciar — FR-009)
+- [x] T037 [US1] Cablear el flujo completo en `frontend/src/state/session.ts` + router (tras "Sí" vuelve a ProductPick para seguir contando — FR-014)
 
 **Checkpoint**: US1 funcional y demostrable de forma independiente (MVP). 🎯
 
@@ -110,11 +110,11 @@ inválida se bloquea con alerta antes de guardar.
 **Independent Test**: elegir un producto con unidades restringidas y verificar que solo se
 listan las válidas; forzar una inválida y ver la alerta bloqueante (V2 del quickstart).
 
-- [ ] T038 [P] [US2] `backend/src/domain/units.ts`: unidades permitidas por producto y rechazo de inválidas (función de IA #2)
-- [ ] T039 [P] [US2] Test Vitest en `backend/tests/domain/units.test.ts` (unidad válida / inválida / producto sin unidades)
-- [ ] T040 [US2] Integrar `units.ts` en `POST /validar` (`backend/src/api/counts.ts`): alerta `UNIDAD_INVALIDA` bloqueante con precedencia máxima (FR-007)
-- [ ] T041 [US2] `frontend/src/screens/UnitStep.tsx`: ocultar unidades no válidas y bloquear avance con `AlertModal` si se intenta una inválida
-- [ ] T042 [US2] Edge case en UnitStep/validar: producto sin ninguna unidad válida → alerta clara, no permite continuar
+- [x] T038 [P] [US2] `backend/src/domain/units.ts`: unidades permitidas por producto y rechazo de inválidas (función de IA #2)
+- [x] T039 [P] [US2] Test Vitest en `backend/tests/domain/units.test.ts` (unidad válida / inválida / producto sin unidades)
+- [x] T040 [US2] Integrar `units.ts` en `POST /validar` (`backend/src/api/counts.ts`): alerta `UNIDAD_INVALIDA` bloqueante con precedencia máxima (FR-007)
+- [x] T041 [US2] `frontend/src/screens/UnitStep.tsx`: ocultar unidades no válidas y bloquear avance con `AlertModal` si se intenta una inválida
+- [x] T042 [US2] Edge case en UnitStep/validar: producto sin ninguna unidad válida → alerta clara, no permite continuar
 
 **Checkpoint**: US1 + US2 funcionan; imposible guardar una combinación producto-unidad inválida.
 
@@ -127,10 +127,10 @@ histórico (con ≥ 6 meses de datos); omitir si no hay histórico suficiente.
 
 **Independent Test**: producto con histórico ~9; cantidad normal no alerta, 90 sí (V3).
 
-- [ ] T043 [P] [US3] `backend/src/domain/anomaly.ts`: comparar cantidad_base vs. `valor_habitual`, umbral ±50%/orden de magnitud, solo si `muestras ≥ MIN_MUESTRAS` (función de IA #3, FR-010/FR-011)
-- [ ] T044 [P] [US3] Test Vitest en `backend/tests/domain/anomaly.test.ts` (dentro de rango / atípico / histórico insuficiente / activación a los 6 meses)
-- [ ] T045 [US3] Integrar `anomaly.ts` en `POST /validar` (`backend/src/api/counts.ts`): alerta `ANOMALIA` (requiere confirmación extra, no bloqueante)
-- [ ] T046 [US3] `frontend/src/screens/ConfirmStep.tsx`: mostrar alerta de anomalía con valor habitual y exigir confirmación explícita adicional antes de guardar
+- [x] T043 [P] [US3] `backend/src/domain/anomaly.ts`: comparar cantidad_base vs. `valor_habitual`, umbral ±50%/orden de magnitud, solo si `muestras ≥ MIN_MUESTRAS` (función de IA #3, FR-010/FR-011)
+- [x] T044 [P] [US3] Test Vitest en `backend/tests/domain/anomaly.test.ts` (dentro de rango / atípico / histórico insuficiente / activación a los 6 meses)
+- [x] T045 [US3] Integrar `anomaly.ts` en `POST /validar` (`backend/src/api/counts.ts`): alerta `ANOMALIA` (requiere confirmación extra, no bloqueante)
+- [x] T046 [US3] `frontend/src/screens/ConfirmStep.tsx`: mostrar alerta de anomalía con valor habitual y exigir confirmación explícita adicional antes de guardar
 
 **Checkpoint**: US1–US3 funcionan; la "validación doble" por histórico opera.
 
@@ -144,12 +144,12 @@ reemplazar/sumar, considerando registros de todas las tablets de la bodega.
 **Independent Test**: registrar un producto, volver a seleccionarlo (incl. "1 Caja" luego
 "3 Unidad") y ver la pregunta reemplazar/sumar con conversión a unidad base (V4).
 
-- [ ] T047 [P] [US4] `backend/src/domain/duplicates.ts`: detectar `(sesion_id, producto_id)` existente y calcular acumulado en unidad base (función de IA #4, FR-012)
-- [ ] T048 [P] [US4] Test Vitest en `backend/tests/domain/duplicates.test.ts` (mismo producto / distinta unidad sumada a base / reemplazar)
-- [ ] T049 [US4] Integrar `duplicates.ts` en `POST /validar` y `POST /confirmar` (`backend/src/api/counts.ts`): alerta `DUPLICADO` con opciones; 409 `DUPLICADO_SIN_RESOLUCION` si falta `resolucion`
-- [ ] T050 [US4] Eventos realtime en `backend/src/realtime/session.ts`: `session:join`/`session:leave` (ack con registros actuales) y emisión `registro:nuevo`/`registro:actualizado` a la room de la bodega (FR-016/FR-017)
-- [ ] T051 [US4] `frontend/src/state/socket.ts`: unirse a `session:{bodegaId}` y actualizar la sesión local al recibir `registro:nuevo`/`registro:actualizado`
-- [ ] T052 [US4] `frontend/src/components/DuplicateModal.tsx` + integración en ConfirmStep (reemplazar/sumar)
+- [x] T047 [P] [US4] `backend/src/domain/duplicates.ts`: detectar `(sesion_id, producto_id)` existente y calcular acumulado en unidad base (función de IA #4, FR-012)
+- [x] T048 [P] [US4] Test Vitest en `backend/tests/domain/duplicates.test.ts` (mismo producto / distinta unidad sumada a base / reemplazar)
+- [x] T049 [US4] Integrar `duplicates.ts` en `POST /validar` y `POST /confirmar` (`backend/src/api/counts.ts`): alerta `DUPLICADO` con opciones; 409 `DUPLICADO_SIN_RESOLUCION` si falta `resolucion`
+- [x] T050 [US4] Eventos realtime en `backend/src/realtime/session.ts`: `session:join`/`session:leave` (ack con registros actuales) y emisión `registro:nuevo`/`registro:actualizado` a la room de la bodega (FR-016/FR-017)
+- [x] T051 [US4] `frontend/src/state/socket.ts`: unirse a `session:{bodegaId}` y actualizar la sesión local al recibir `registro:nuevo`/`registro:actualizado`
+- [x] T052 [US4] `frontend/src/components/DuplicateModal.tsx` + integración en ConfirmStep (reemplazar/sumar)
 
 **Checkpoint**: US1–US4; duplicados detectados incluso entre tablets de la misma bodega.
 
@@ -163,13 +163,13 @@ alerta ante discrepancia; degrada elegante si la voz no está disponible.
 **Independent Test**: decir un valor igual (no alerta) y distinto (alerta bloqueante); sin
 micrófono el flujo sigue solo con la tablet (V5b).
 
-- [ ] T053 [P] [US5] `backend/src/domain/voice-match.ts` + parser de números en español ("nueve"→9, "noventa"→90) y comparación con la cantidad de tablet
-- [ ] T054 [P] [US5] Test Vitest en `backend/tests/domain/voice-match.test.ts` (coincide / difiere / baja confianza no alerta / parser es→número)
-- [ ] T055 [US5] `frontend/src/components/VoiceCapture.tsx`: Web Speech API (`SpeechRecognition`, lang es), captura opcional con degradación elegante (FR-023)
-- [ ] T056 [US5] Integrar VoiceCapture en `frontend/src/screens/QuantityStep.tsx` (captura paralela a la digitación)
-- [ ] T057 [US5] Integrar cotejo en `POST /validar` (`backend/src/api/counts.ts`): alerta `DISCREPANCIA_VOZ` bloqueante con precedencia tras UNIDAD_INVALIDA (FR-022/FR-024)
-- [ ] T058 [US5] `frontend/src/screens/ConfirmStep.tsx`: UI de resolución de discrepancia (usar_voz/usar_tablet) — no guarda sin resolver
-- [ ] T059 [US5] Persistir `voz_valor`/`voz_coincidio` en `registro_conteo` al confirmar (`backend/src/api/counts.ts`, trazabilidad)
+- [x] T053 [P] [US5] `backend/src/domain/voice-match.ts` + parser de números en español ("nueve"→9, "noventa"→90) y comparación con la cantidad de tablet
+- [x] T054 [P] [US5] Test Vitest en `backend/tests/domain/voice-match.test.ts` (coincide / difiere / baja confianza no alerta / parser es→número)
+- [x] T055 [US5] `frontend/src/components/VoiceCapture.tsx`: Web Speech API (`SpeechRecognition`, lang es), captura opcional con degradación elegante (FR-023)
+- [x] T056 [US5] Integrar VoiceCapture en `frontend/src/screens/QuantityStep.tsx` (captura paralela a la digitación)
+- [x] T057 [US5] Integrar cotejo en `POST /validar` (`backend/src/api/counts.ts`): alerta `DISCREPANCIA_VOZ` bloqueante con precedencia tras UNIDAD_INVALIDA (FR-022/FR-024)
+- [x] T058 [US5] `frontend/src/screens/ConfirmStep.tsx`: UI de resolución de discrepancia (usar_voz/usar_tablet) — no guarda sin resolver
+- [x] T059 [US5] Persistir `voz_valor`/`voz_coincidio` en `registro_conteo` al confirmar (`backend/src/api/counts.ts`, trazabilidad)
 
 **Checkpoint**: US1–US5; los 5 pasos con doble captura por voz.
 
@@ -179,11 +179,11 @@ micrófono el flujo sigue solo con la tablet (V5b).
 
 **Propósito**: robustez y validación final (afecta a varias historias).
 
-- [ ] T060 [P] Validar concurrencia entre dos tablets en la misma bodega (escenario V6 del quickstart) y ajustar latencia de propagación (< 2 s)
-- [ ] T061 [P] Verificar el formato de export CSV/JSON contra lo que espera Oracle My Inventory (escenario V8)
-- [ ] T062 [P] Estilos táctiles finales (landscape, targets grandes, contraste) en `frontend/src/` para uso con guantes
-- [ ] T063 [P] `README` de ejecución en `backend/` y `frontend/` (scripts dev/seed/test) alineado con quickstart.md
-- [ ] T064 Recorrido completo de `quickstart.md` (V1–V8) como validación de aceptación end-to-end
+- [x] T060 [P] Validar concurrencia entre dos tablets en la misma bodega (escenario V6 del quickstart) y ajustar latencia de propagación (< 2 s)
+- [x] T061 [P] Verificar el formato de export CSV/JSON contra lo que espera Oracle My Inventory (escenario V8)
+- [x] T062 [P] Estilos táctiles finales (landscape, targets grandes, contraste) en `frontend/src/` para uso con guantes
+- [x] T063 [P] `README` de ejecución en `backend/` y `frontend/` (scripts dev/seed/test) alineado con quickstart.md
+- [x] T064 Recorrido completo de `quickstart.md` (V1–V8) como validación de aceptación end-to-end
 
 ---
 
