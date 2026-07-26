@@ -1,0 +1,40 @@
+schema: spec-driven
+strict_tdd: true
+
+context: |
+  Tech stack: React 18, TypeScript 5, Vite 5.
+  Architecture: Frontend-only inventory-counting MVP with local React state.
+  Data source: contexto/stock-erp.json, derived from BODEGAS Y STOCK.xlsx.
+  Testing: Vitest, React Testing Library, user-event, and jsdom added during apply.
+  Quality: ESLint, TypeScript build, deterministic data reconciliation.
+
+testing:
+  strict_tdd: true
+  framework: vitest
+  test_command: cd frontend && npm test -- --run
+  build_command: cd frontend && npm run build
+  lint_command: cd frontend && npm run lint
+
+rules:
+  proposal:
+    - Preserve frontend-only MVP scope and include rollback for risky changes.
+  specs:
+    - Use Given/When/Then scenarios and RFC 2119 requirement keywords.
+  design:
+    - Preserve workbook provenance and the independent-unconfirmed relationship.
+  tasks:
+    - Group work into RED, GREEN, and REFACTOR steps.
+    - Keep all implementation tasks unchecked until apply executes them.
+  apply:
+    instructions:
+      - Follow strict RED -> GREEN -> REFACTOR for every behavior.
+      - Run deterministic data checks, frontend tests, and the production build.
+      - Do not add backend, network, database, or runtime XLSX dependencies.
+    tdd: true
+    test_command: cd frontend && npm test -- --run
+  verify:
+    test_command: cd frontend && npm test -- --run
+    build_command: cd frontend && npm run build
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas.

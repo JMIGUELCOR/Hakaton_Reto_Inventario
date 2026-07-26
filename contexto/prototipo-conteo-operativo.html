@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prototipo — Conteo operativo</title>
+    <style>
+      :root { --ink:#101010; --paper:#fff; --line:#1d1d1d; --muted:#626262; --soft:#ededed; --warn:#f2c94c; --danger:#c90000; }
+      * { box-sizing: border-box; }
+      body { margin:0; background:var(--paper); color:var(--ink); font:700 clamp(16px, 1.9vw, 22px)/1.25 Arial, Helvetica, sans-serif; }
+      button, input { font:inherit; }
+      button { cursor:pointer; border:3px solid var(--line); background:var(--paper); color:var(--ink); min-height:74px; padding:16px 20px; text-align:left; font-weight:800; }
+      button:hover, button:focus-visible { background:var(--ink); color:var(--paper); outline:4px solid var(--warn); outline-offset:2px; }
+      .app { width:100%; min-height:100vh; padding:18px clamp(18px, 3vw, 46px); }
+      .context { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 24px; padding:0 0 18px; border-bottom:5px solid var(--ink); }
+      .tag { border:2px solid var(--ink); padding:10px 13px; font-size:.72em; }
+      .tag:first-child { background:var(--ink); color:var(--paper); }
+      .status { margin-left:auto; align-self:center; font-size:.72em; }
+      main { padding:0 0 42px; }
+      .screenPrompt { margin:10px 0 20px; font-size:clamp(22px, 3vw, 38px); letter-spacing:-.035em; }
+      .instruction { margin:0 0 22px; max-width:1100px; color:#333; }
+      .grid { display:flex; flex-wrap:wrap; gap:12px; width:100%; }
+      .choice { flex:1 1 260px; width:auto; display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:92px; }
+      .choice small, .row small { display:block; margin-top:6px; font-size:.67em; color:inherit; opacity:.75; }
+      .arrow { font-size:1.5em; }
+      .controls { display:flex; gap:14px; flex-wrap:wrap; margin:18px 0; }
+      .controls button { min-height:58px; }
+      .secondary { border-style:dashed; }
+      .search { width:100%; border:3px solid var(--ink); min-height:76px; padding:16px; font-weight:700; margin-bottom:18px; }
+      .list { border-top:3px solid var(--ink); width:100%; }
+      .row { width:100%; border-width:0 0 3px; display:grid; grid-template-columns:minmax(260px, 1fr) auto auto; align-items:center; gap:18px; min-height:92px; }
+      .rowMeta { font-size:.78em; min-width:150px; text-align:right; }
+      .rowMeta small { white-space:nowrap; }
+      .row[data-counted="true"]::after { content:"CONTADO"; font-size:.65em; background:var(--ink); color:var(--paper); padding:6px 8px; }
+      .keypad { width:min(620px, 100%); display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:20px 0; }
+      .keypad button { min-height:92px; text-align:center; font-size:1.5em; }
+      .amount { border:5px solid var(--ink); padding:18px; width:min(620px,100%); font-size:clamp(44px,8vw,92px); text-align:right; min-height:120px; }
+      .data { border:3px solid var(--ink); padding:20px; width:min(760px,100%); margin:18px 0; }
+      .data div { display:grid; grid-template-columns:220px 1fr; gap:10px; padding:10px 0; border-bottom:1px solid var(--ink); }
+      .data div:last-child { border:0; }
+      .actions { display:flex; gap:16px; flex-wrap:wrap; margin-top:26px; }
+      .actions button { min-width:260px; text-align:center; }
+      .primary { background:var(--ink); color:var(--paper); }
+      .warning { background:var(--warn); }
+      .notice { border:5px solid var(--ink); padding:24px; max-width:850px; }
+      .notice strong { font-size:1.3em; }
+      .error { border-color:var(--danger); color:var(--danger); }
+      [hidden] { display:none !important; }
+      @media (max-width:720px) { .app { padding:16px; } .status { margin-left:0; width:100%; } .choice { flex-basis:100%; } .row { grid-template-columns:1fr auto; } .row small { grid-column:1 / -1; } .data div { grid-template-columns:1fr; gap:3px; } button { min-height:80px; } }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="context" id="context"><span class="tag">BODEGA: SIN DEFINIR</span><span class="tag">INVENTARIO BASE: SIN DEFINIR</span><span class="status" id="sessionStatus">CARGANDO DATOS…</span></div>
+      <main id="screen"></main>
+    </div>
+    <script>
+      const state = { data:null, warehouse:null, base:null, reference:null, amount:'', counts:[] };
+      const screen = document.querySelector('#screen');
+      const status = document.querySelector('#sessionStatus');
+      const context = document.querySelector('#context');
+      const esc = value => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+      const byId = (items, id) => items.find(item => item.id === id);
+      const currentReference = () => byId(state.data.references, state.reference);
+      const currentStock = () => state.base.referenceStocks.find(item => item.referenceId === state.reference);
+      function updateChrome() {
+        const warehouse = state.warehouse ? state.warehouse.name : 'SIN DEFINIR';
+        const base = state.base ? state.base.displayName : 'SIN DEFINIR';
+        context.innerHTML = `<span class="tag">BODEGA: ${esc(warehouse)}</span><span class="tag">INVENTARIO BASE: ${esc(base)}</span><span class="status" id="sessionStatus">${state.data ? `${state.counts.length} CONTEO${state.counts.length === 1 ? '' : 'S'} CONFIRMADO${state.counts.length === 1 ? '' : 'S'}` : 'CARGANDO DATOS…'}</span>`;
+      }
+      function renderWarehouses() {
+        screen.innerHTML = `<p class="screenPrompt">¿DÓNDE ESTÁS CONTANDO?</p><p class="instruction">Seleccioná la bodega física. Este dato deja trazabilidad del lugar; todavía no elige el catálogo.</p><div class="grid">${state.data.physicalWarehouses.map(w => `<button class="choice" data-warehouse="${esc(w.id)}"><span>${esc(w.name)}<small>Bodega física · ID ${w.sourceSequence}</small></span><span class="arrow">→</span></button>`).join('')}</div>`;
+        screen.querySelectorAll('[data-warehouse]').forEach(button => button.onclick = () => { state.warehouse = byId(state.data.physicalWarehouses, button.dataset.warehouse); renderBases(); });
+      }
+      function renderBases() {
+        updateChrome();
+        screen.innerHTML = `<p class="screenPrompt">¿QUÉ INVENTARIO BASE VAS A USAR?</p><p class="instruction">Elegí la fuente que cargará las referencias. No cambia ni afirma una relación con la bodega física seleccionada.</p><div class="grid">${state.data.inventoryBases.map(base => `<button class="choice" data-base="${esc(base.id)}"><span>${esc(base.displayName)}<small>${base.referenceStocks.length} referencias disponibles</small></span><span class="arrow">→</span></button>`).join('')}</div><div class="controls"><button class="secondary" id="changeWarehouse">← CAMBIAR BODEGA</button></div>`;
+        screen.querySelectorAll('[data-base]').forEach(button => button.onclick = () => { state.base = byId(state.data.inventoryBases, button.dataset.base); renderReferences(); });
+        document.querySelector('#changeWarehouse').onclick = renderWarehouses;
+      }
+      function renderReferences(query = '') {
+        updateChrome();
+        const refs = state.base.referenceStocks.map(stock => ({ ...stock, reference:byId(state.data.references, stock.referenceId) })).filter(item => item.reference.article.toLowerCase().includes(query.toLowerCase()) || (item.reference.articleNumber || '').includes(query));
+        screen.innerHTML = `<p class="screenPrompt">SELECCIONÁ LA REFERENCIA</p><p class="instruction">La referencia identifica el producto para todos los operadores. La unidad se mostrará automáticamente.</p><input class="search" id="search" autofocus placeholder="BUSCAR POR NOMBRE O CÓDIGO" value="${esc(query)}" /><div class="list">${refs.map(item => { const counted = state.counts.some(count => count.referenceId === item.referenceId); return `<button class="row" data-reference="${esc(item.referenceId)}" data-counted="${counted}"><span>${esc(item.reference.article)}<small>Código: ${esc(item.reference.articleNumber || 'sin código')}</small></span><span class="rowMeta">${esc(item.reference.unit || 'Sin unidad')}<small>Referencia SD: ${esc(item.referenceStock ?? 'sin dato')}</small></span></button>`; }).join('') || '<p class="notice">NO HAY REFERENCIAS CON ESA BÚSQUEDA.</p>'}</div><div class="controls"><button class="secondary" id="changeBase">← CAMBIAR INVENTARIO BASE</button></div>`;
+        document.querySelector('#search').oninput = event => renderReferences(event.target.value);
+        screen.querySelectorAll('[data-reference]').forEach(button => button.onclick = () => { state.reference = button.dataset.reference; state.amount = ''; renderAmount(); });
+        document.querySelector('#changeBase').onclick = renderBases;
+      }
+      function renderAmount() {
+        updateChrome(); const ref = currentReference();
+        screen.innerHTML = `<p class="screenPrompt">INGRESÁ LA CANTIDAD</p><p class="instruction">${esc(ref.article)} · Unidad permitida: <strong>${esc(ref.unit || 'Sin unidad')}</strong></p><div class="amount">${esc(state.amount || '0')}</div><div class="keypad">${['1','2','3','4','5','6','7','8','9','.','0','←'].map(key => `<button data-key="${key}">${key}</button>`).join('')}</div><div class="actions"><button class="secondary" id="backToReferences">← VOLVER A REFERENCIAS</button><button class="primary" id="continue" ${state.amount === '' || Number.isNaN(Number(state.amount)) ? 'disabled' : ''}>CONTINUAR →</button></div>`;
+        screen.querySelectorAll('[data-key]').forEach(button => button.onclick = () => { const key = button.dataset.key; state.amount = key === '←' ? state.amount.slice(0, -1) : (key === '.' && state.amount.includes('.') ? state.amount : state.amount + key); renderAmount(); });
+        document.querySelector('#backToReferences').onclick = () => renderReferences();
+        document.querySelector('#continue').onclick = renderReview;
+      }
+      function renderReview() {
+        updateChrome(); const ref = currentReference();
+        screen.innerHTML = `<p class="screenPrompt">REVISÁ EL CONTEO</p><div class="data"><div><strong>Bodega física</strong><span>${esc(state.warehouse.name)}</span></div><div><strong>Inventario base</strong><span>${esc(state.base.displayName)}</span></div><div><strong>Referencia</strong><span>${esc(ref.article)}</span></div><div><strong>Unidad</strong><span>${esc(ref.unit || 'Sin unidad')}</span></div><div><strong>Cantidad contada</strong><span style="font-size:1.5em">${esc(state.amount)}</span></div></div><p class="instruction">El inventario base aporta la referencia; la bodega registra dónde se hizo el conteo.</p><div class="actions"><button class="secondary" id="correct">CORREGIR CANTIDAD</button><button class="primary" id="confirm">CONFIRMAR CONTEO</button></div>`;
+        document.querySelector('#correct').onclick = renderAmount;
+        document.querySelector('#confirm').onclick = validate;
+      }
+      function validate() {
+        const stock = currentStock(); const amount = Number(state.amount);
+        const reference = Number(stock.referenceStock);
+        if (Number.isFinite(reference) && reference > 0 && (amount >= reference * 8 || amount <= reference * .125)) return renderWarning(reference);
+        saveCount(false);
+      }
+      function renderWarning(reference) {
+        updateChrome(); const ref = currentReference();
+        screen.innerHTML = `<p class="screenPrompt">REVISÁ LA CANTIDAD</p><div class="notice warning"><strong>POSIBLE CERO AGREGADO U OMITIDO</strong><p>Registraste <b>${esc(state.amount)} ${esc(ref.unit)}</b> de ${esc(ref.article)}.</p><p>La referencia del inventario base es cercana a <b>${esc(reference)} ${esc(ref.unit)}</b>.</p><p>Esta referencia no afirma el stock de la bodega física.</p></div><div class="actions"><button class="secondary" id="correct">CORREGIR CANTIDAD</button><button class="primary" id="confirmAnyway">CONFIRMAR DE TODOS MODOS</button></div>`;
+        document.querySelector('#correct').onclick = renderAmount;
+        document.querySelector('#confirmAnyway').onclick = () => saveCount(true);
+      }
+      function saveCount(exception) {
+        const ref = currentReference();
+        state.counts.push({ physicalWarehouseId:state.warehouse.id, inventoryBaseId:state.base.id, referenceId:ref.id, quantity:Number(state.amount), unit:ref.unit, countedAt:new Date().toISOString(), exception });
+        updateChrome();
+        screen.innerHTML = `<p class="screenPrompt">✓ CONTEO GUARDADO</p><div class="notice"><strong>${esc(ref.article)} · ${esc(state.amount)} ${esc(ref.unit)}</strong><p>Registro listo para enviar o importar al ERP.</p><p><b>Bodega:</b> ${esc(state.warehouse.name)}<br><b>Inventario base:</b> ${esc(state.base.displayName)}</p></div><div class="actions"><button class="primary" id="next">CONTAR OTRA REFERENCIA →</button></div>`;
+        document.querySelector('#next').onclick = () => renderReferences();
+      }
+      fetch('./stock-erp.json').then(response => { if (!response.ok) throw new Error('No se pudo cargar stock-erp.json'); return response.json(); }).then(data => { state.data = data; updateChrome(); renderWarehouses(); }).catch(error => { status.textContent = 'ERROR DE DATOS'; screen.innerHTML = `<p class="screenPrompt">NO SE PUDO CARGAR EL JSON</p><div class="notice error"><strong>${esc(error.message)}</strong><p>Serví esta carpeta mediante HTTP para que el prototipo pueda leer <code>stock-erp.json</code>.</p></div>`; });
+    </script>
+  </body>
+</html>

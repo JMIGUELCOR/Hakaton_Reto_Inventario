@@ -1,0 +1,20 @@
+flowchart TD
+    A([Inicio de sesión]) --> B[Seleccionar almacén con stock cargado]
+    B --> C[Consultar catálogo del almacén en stock-erp.json]
+    C --> D[Buscar o seleccionar producto]
+    D --> E[Mostrar unidad permitida y stock de referencia]
+    E --> F[Ingresar cantidad contada]
+    F --> G{¿Cantidad y unidad válidas?}
+    G -- No --> H[Mostrar corrección]
+    H --> F
+    G -- Sí --> I{¿Difiere materialmente del stock de referencia?}
+    I -- Sí --> J[Mostrar alerta y pedir confirmación]
+    J --> K[Guardar conteo trazable]
+    I -- No --> K
+    K --> L[Preparar registro para importar o enviar al ERP]
+    L --> M{¿Contar otro producto?}
+    M -- Sí --> D
+    M -- No --> N([Cerrar sesión de conteo])
+
+    classDef erp fill:#e8f0fe,stroke:#1a73e8,color:#111;
+    class B,C,D,E erp;

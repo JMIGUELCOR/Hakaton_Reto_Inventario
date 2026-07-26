@@ -36,3 +36,6 @@ Thumbs.db
 # Temporales
 *.tmp
 *.bak
+
+# Local agent skill registry
+.atl/
