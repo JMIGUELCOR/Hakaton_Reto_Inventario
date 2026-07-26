@@ -4,8 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "data:sync": "node scripts/sync-stock-fixture.mjs",
+    "data:check": "node scripts/sync-stock-fixture.mjs --check",
+    "predev": "npm run data:sync",
     "dev": "vite",
+    "prebuild": "npm run data:sync",
     "build": "tsc -b && vite build",
+    "pretest": "npm run data:check",
+    "test": "npm run test:data && vitest",
+    "test:data": "node --test scripts/sync-stock-fixture.test.mjs",
     "preview": "vite preview",
     "lint": "eslint src --ext .ts,.tsx"
   },
@@ -16,6 +23,10 @@
     "socket.io-client": "^4.7.5"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@typescript-eslint/eslint-plugin": "^7.16.1",
@@ -23,7 +34,9 @@
     "@vitejs/plugin-react": "^4.3.1",
     "eslint": "^8.57.0",
     "eslint-plugin-react-hooks": "^4.6.2",
+    "jsdom": "^25.0.1",
     "typescript": "^5.5.3",
-    "vite": "^5.3.4"
+    "vite": "^5.3.4",
+    "vitest": "^2.1.9"
   }
 }

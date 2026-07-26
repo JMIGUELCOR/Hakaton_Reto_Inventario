@@ -1,0 +1,29 @@
+change: automatic-selection-navigation
+phase: archived
+artifact_store: openspec
+archived_on: 2026-07-26
+archive_path: openspec/changes/archive/2026-07-26-automatic-selection-navigation
+canonical_specs:
+  - openspec/specs/inventory-count-navigation/spec.md
+  - openspec/specs/persistent-count-context/spec.md
+  - openspec/specs/product-identification/spec.md
+  - openspec/specs/stock-source-selection/spec.md
+artifacts:
+  proposal: true
+  specs: true
+  design: true
+  tasks: true
+  apply_progress: true
+  verify_report: true
+  archive_report: true
+tasks_progress:
+  current_completed: 7
+  current_total: 7
+  cumulative_completed: 36
+  cumulative_total: 36
+  pending: []
+verification:
+  verdict: pass_with_warnings
+  critical_issues: 0
+  warnings: 2
+last_updated: 2026-07-26
